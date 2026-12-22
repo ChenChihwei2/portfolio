@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jonathan Chen — Machine Learning & Data Engineering</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;width:88%;max-width:1160px;background:#faf9f4;color:#172537;font:16px/1.55 Helvetica,Arial,sans-serif}header,nav,.links,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:28px}header{height:90px;border-bottom:1px solid #ccd1cc}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#1959bc}nav,.links{font-size:15px;font-weight:500}.logo{font:bold 34px Georgia;letter-spacing:-3px}b{color:#ef5a32}.btn{display:inline-block;padding:11px 21px;border-radius:30px;background:#192a40;color:white}.btn:hover{background:#244fa0;color:white}nav .btn{padding:8px 18px;background:transparent;color:inherit;border:1px solid}
+main{display:grid;grid-template-columns:51% 49%;align-items:center;padding:76px 0 88px}small,time{font:12px/1.5 Menlo,monospace;text-transform:uppercase;letter-spacing:1.3px;color:#31589a}small:before{content:"";display:inline-block;width:8px;height:8px;background:#ef5a32;border-radius:50%;margin-right:10px}h1,h2,h3{font:normal 48px/1.06 Georgia,serif;letter-spacing:-.05em;margin:0}h1{font-size:clamp(55px,7.15vw,95px);white-space:nowrap;margin:18px 0 20px}p{color:#485565;margin:12px 0}main p{font-size:20px;max-width:490px;line-height:1.55}.links{justify-content:start;margin-top:32px;gap:22px}canvas,svg{display:block;width:100%}section,footer{border-top:1px solid #bbc4c9;padding:42px 0 64px}.heading{margin-bottom:32px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 28px}svg{border-radius:14px;margin-bottom:20px}h3{font-size:31px;letter-spacing:-.035em;margin-top:10px}summary{cursor:pointer;color:#244e98}article>a,footer a{color:#244e98}aside{display:grid;grid-template-columns:28% auto;padding:23px 0;border-bottom:1px solid #dee0db}aside h3{margin:0 0 6px}time{padding-top:7px}footer{flex-wrap:wrap}strong{font-weight:500;color:#234a87}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:48px 0 24px}canvas{max-width:500px;margin:auto}h1{font-size:13vw}main p{font-size:18px}nav,.links{gap:14px;font-size:14px}nav .btn{display:none}.grid,aside{grid-template-columns:1fr}h2{font-size:36px}time{margin-bottom:10px}.heading{gap:8px}.heading a{font-size:13px}header{gap:8px;height:74px}nav .btn,.btn{padding:8px 12px}small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.schools{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.school{padding:32px;border-radius:18px;background:#182f50;color:white}.school p,.school time{color:#d8e5fa}.school small{color:#ffcb88}
+.school h3{font-size:36px;margin:15px 0}
+.school p{margin:0 0 28px;min-height:3.1em}.school ul + small{display:block;margin-top:24px}
+.school ul{list-style:none;padding:0;margin:12px 0 0}
+.school li{font:20px/1.3 Georgia,serif;padding:12px 0;border-top:1px solid #879cb955}
+@media(max-width:850px){.schools{grid-template-columns:1fr}.school{padding:22px}.school h3{font-size:30px}.school ul{grid-template-columns:1fr}}
+@media(max-width:380px){nav{gap:10px;font-size:13px}}
+.build{margin-top:48px;display:flex;align-items:center;justify-content:space-between;background:#fff0d7;border-radius:16px;padding:16px 5%;overflow:hidden;gap:16px}
+.build svg{width:min(44%,390px);margin:0}
+.build small{color:#854119}
+.build h3{font-size:clamp(30px,4vw,46px)}
+@media(max-width:680px){.build{flex-direction:column;padding:26px 18px 10px;text-align:center}.build svg{width:100%;max-width:350px}}
+@media(prefers-reduced-motion:no-preference){.load{animation:lift 5s ease-in-out infinite alternate}}
+@keyframes lift{to{transform:translateY(-16px)}}
+footer nav{gap:10px}
+footer nav a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #bbc4c9;border-radius:50%;color:#182f50}
+footer nav a:hover,footer nav a:focus-visible{background:#182f50;color:white}
+footer nav svg{width:22px;height:22px;margin:0;border-radius:0}
+</style>
+<header><a class="logo" href="#">JC<b>.</b></a><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a class="btn" href="#contact">Contact ↓</a></nav></header>
+<main><div><small>Machine learning &amp; data engineering</small>
+<h1>Jonathan Chen<b>.</b></h1>
+<p>I’m a master’s student in EECS at UC Berkeley. I aim to build reliable data pipelines, and I enjoy digging into the data to understand what’s changing and why.</p>
+<div class="links"><a class="btn" href="#projects">View projects ↓</a><a href="https://github.com/ChenChihwei2">GitHub ↗</a><a href="https://linkedin.com/in/jonathan-chen2">LinkedIn ↗</a></div></div>
+<canvas width="1200" height="820" aria-label="A mountain landscape plotted in blue dots beneath a vermilion sun"></canvas></main>
+<section id="projects"><div class="heading"><h2>Selected projects</h2><a href="https://github.com/ChenChihwei2">GitHub profile ↗</a></div>
+<div class="grid">
+<article><svg viewBox="0 0 540 240" style="background:#dfe9fc"></svg><small>Gemini · ChromaDB</small><h3>Semantic cache for LLMs</h3><p>Can a chatbot reuse an answer when someone asks the same question in different words?</p><details><summary>How it works</summary><p>I used Gemini embeddings to compare incoming questions with prompts stored in ChromaDB. I tested accuracy across follow-up questions, where a small change in context can make an earlier answer irrelevant.</p></details></article>
+<article><svg viewBox="0 0 540 240" style="background:#ffe5cd"></svg><small>AWS · SQL · Parquet</small><h3>NYC taxi data lake</h3><p>I organized over 347 million taxi records so analysts could query peak hours and busy pickup zones across New York City.</p><details><summary>How it works</summary><p>Lambda handles incoming records. I partitioned Parquet files in S3 by year and month so Athena can skip unrelated months when running a query.</p></details></article>
+<article><svg viewBox="0 0 540 240" style="background:#bfe5ed"><path fill="#5f9ab1" d="M0 160L100 44 240 160 380 60 540 175V240H0"/><path fill="#fff" d="M0 180L270 140 540 180V240H0"/><ellipse cx="270" cy="121" rx="48" ry="65" fill="#152c43"/><ellipse cx="270" cy="141" rx="37" ry="43" fill="white"/><path fill="orange" d="M254 98h32l-16 14"/><g fill="white"><circle cx="254" cy="87" r="5"/><circle cx="286" cy="87" r="5"/></g></svg><small>Interactive lesson · JavaScript</small><h3>Floe</h3><p>Guide a penguin across the ice and change its odds of moving left or right to see how policy gradients work.</p><a href="Floe.html">Try the lesson ↗</a></article>
+<article><svg viewBox="0 0 540 240" style="background:#e1ebdb"><g transform="translate(145 56) rotate(-12 100 60)"><rect width="205" height="130" rx="14" fill="#25645c"/><rect x="65" y="14" width="205" height="130" rx="14" fill="#173455" transform="rotate(22 165 75)"/></g><circle cx="330" cy="150" r="20" fill="coral"/><circle cx="354" cy="155" r="20" fill="#ffc44a" opacity=".9"/></svg><small>Bilingual web app · Prototype</small><h3>Island Cards</h3><p>A comparison tool for people moving from Taiwan to Singapore. Switch between English and Traditional Chinese, filter cards and save favorites.</p><a href="Island-Cards.html">Explore the prototype ↗</a></article>
+</div>
+<div class="build">
+<div><small>Under construction</small><h3>Currently building</h3>
+<p>I’ll share new projects here as they take shape.</p></div>
+<svg viewBox="0 0 390 178" aria-hidden="true">
+<defs><pattern id="stripes" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="20" height="20" fill="#ff8a34"/><rect width="9" height="20" fill="#192a40"/></pattern></defs>
+<circle cx="99" cy="78" r="49" fill="#ffd689"/>
+<g stroke="#192a40" stroke-width="3" stroke-linejoin="round" fill="none">
+<path d="M8 157H382M281 157V43H304V157M281 153L304 130 281 107 304 84 281 61M100 42L292 8 352 42"/>
+<g class="load"><path d="M162 41V91L123 112M162 91L201 112"/>
+<rect x="108" y="112" width="108" height="34" rx="6" fill="#2757ac"/>
+<path d="M146 122L137 129 146 136M178 122L187 129 178 136M166 119L158 139" stroke="white"/></g>
+<path d="M72 34H360V47H72Z" fill="#ff992f"/>
+<rect x="269" y="30" width="42" height="31" rx="3" fill="#ffbd58"/>
+<path d="M277 37H294V52H277Z" fill="#192a40"/>
+<path d="M325 47H352V66H325Z" fill="url(#stripes)"/>
+<path d="M46 157L54 116H62L72 157M20 157L26 131H32L38 157" fill="#ff753c"/>
+<path d="M51 137H66M24 145H35" stroke="white" stroke-width="6"/>
+<path d="M260 143H325V157H260Z" fill="url(#stripes)"/>
+</g></svg></div></section>
+<section id="experience"><div class="heading"><h2>Experience</h2></div>
+<aside><time>Jun – Aug 2026</time><div><h3>Data Science Intern</h3><strong>United Microelectronics Corporation</strong><p>I built a machine learning tool that cut the search for semiconductor polishing settings from 60 minutes to 20. Engineers could request recommendations through UMC’s internal AI assistant.</p></div></aside>
+<aside><time>Aug 2025 – May 2026</time><div><h3>Graduate Teaching Assistant</h3><strong>University of Illinois Urbana-Champaign</strong><p>I coached six graduate consulting teams and automated weekly reporting for 80 students, reducing a 45-minute task to about five minutes.</p></div></aside>
+<aside><time>May – Jun 2025</time><div><h3>Data Engineering Intern</h3><strong>Xonxor</strong><p>I built an Airflow pipeline for simulated inventory transactions, forecast demand a week ahead with Prophet and automated low-stock alerts.</p></div></aside></section>
+<section id="education">
+<div class="heading"><h2>Education</h2></div>
+<div class="schools">
+<article class="school">
+<time datetime="2027-05">Expected May 2027</time>
+<h3>UC Berkeley</h3>
+<p>M.Eng. in Electrical Engineering and Computer Science</p>
+<small>This semester</small>
+<ul>
+<li>Introduction to Machine Learning</li>
+<li>Principles and Techniques of Data Science</li>
+</ul>
+<small>Next semester</small>
+<ul>
+<li>Implementation of Databases</li>
+<li>High Performance Computing</li>
+</ul>
+</article>
+<article class="school">
+<time datetime="2026-05">May 2026</time>
+<h3 title="University of Illinois Urbana-Champaign">UIUC</h3>
+<p>B.S. in Data Science and Finance<br>Minor in Computer Science</p>
+<small>Selected completed courses</small>
+<ul>
+<li>Applied Machine Learning</li>
+<li>Database Systems</li>
+<li>Data Structures</li>
+<li>Discrete Structures</li>
+<li>Introduction to Machine Learning in Finance</li>
+<li>Investment and Portfolio Management</li>
+</ul>
+</article>
+</div></section>
+<footer id="contact"><h2>Get in touch</h2>
+<nav aria-label="Contact">
+<a href="mailto:chihwei_chen@berkeley.edu" aria-label="Email Jonathan" title="Email Jonathan">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+</a>
+<a href="https://linkedin.com/in/jonathan-chen2" aria-label="Jonathan on LinkedIn" title="LinkedIn">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.2"/><path d="M2.5 8h4v13h-4zm7 0h3.8v1.8c1-1.5 2.3-2.1 4.1-2.1 3.5 0 4.6 2.2 4.6 6V21h-4v-7c0-2-.5-3-2.1-3-1.7 0-2.4 1.1-2.4 3v7h-4z"/></svg>
+</a>
+</nav></footer>
+<script src="art.js"></script></html>

@@ -1,0 +1,80 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Floe • Policy Gradient Expedition</title>
+<style>
+*{box-sizing:border-box}body{background:#edf5f7;color:#142f45;font:17px/1.48 system-ui;margin:0}main{max-width:960px;margin:auto;padding:20px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin-bottom:16px}strong{font-size:25px;letter-spacing:-1px}small,label,header span{font:bold 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #bed2da;background:white;border-radius:12px;padding:10px 15px;font-weight:650}button:hover,button.on{background:#fff0b9;border-color:#db9b31}button.done{background:#a5efda}nav button{flex:1;padding:7px}nav button.current,button.go{background:#163852;color:white}nav{margin:12px 0}svg{width:100%;display:block;border-radius:20px}#bird{transition:transform .55s}article{background:white;padding:clamp(16px,4vw,34px);border-radius:20px;box-shadow:0 7px 25px #1232}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;line-height:1.14;margin:7px 0 14px}p{margin:10px 0 16px}label,small{color:#216677}.lab{background:#eaf6f7;border-radius:16px;padding:18px;margin:16px 0}.lab button{flex:1}input{width:100%;accent-color:#087f81;margin:18px 0}output{display:block;font-variant-numeric:tabular-nums;margin-top:10px}details{margin-top:20px;border-top:1px solid #dae5eb;padding-top:14px}summary{cursor:pointer;font-weight:650;color:#136775}.eq{font:22px/1.9 'Times New Roman',serif;overflow:auto;text-align:center;padding:8px;white-space:nowrap}.frac{display:inline-grid;vertical-align:middle;line-height:1.25}.frac span:first-child{border-bottom:1px solid}.msg{padding:14px;background:#fff2cb;border-radius:12px;margin:12px 0}.win{background:#ccf7e8}.bar{display:flex;border-radius:10px;overflow:hidden;background:#ffd48d;margin:10px 0}.bar i{height:14px;background:#138991}button:disabled{cursor:default}footer{text-align:center;font-size:14px;margin:18px}sub,sup{font-size:.7em}@media(max-width:520px){main{padding:10px}nav{gap:4px}nav button{padding:5px 1px}.lab button{padding:10px 6px}.eq{font-size:18px}}
+</style>
+<main><header><strong>🐧 Floe</strong><span>EECS 189 · Lecture 22</span><select aria-label="Jump to topic" id=menu onchange="start(+this.value)"></select></header>
+<svg viewBox="0 0 900 175" aria-label="Pip’s expedition across nine ice floes">
+<defs><linearGradient id=sky x2="0" y2="1"><stop stop-color="#78c8df"/><stop offset="1" stop-color="#fff6cd"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H900V175H0Z"/><circle cx="737" cy="53" r="34" fill="#fff5ba"/>
+<path fill="#8dbad2" d="M0 88L110 22 206 90 330 39 418 90 535 14 646 89 692 63 810 96 900 30V125H0"/>
+<path fill="#f3ffff" d="M54 56L110 22 161 58 117 44 104 54 91 45ZM282 59L330 39 368 61 326 53ZM475 53L535 14 595 55 538 37 518 50 514 39Z"/>
+<path fill="#3696ad" d="M0 93H900V175H0Z"/><g id=ice></g>
+<g id=bird><ellipse rx="19" ry="5" fill="#f9a52e"/><rect x="-17" y="-46" width="34" height="44" rx="16" fill="#112c45"/><ellipse cy="-17" rx="12" ry="14" fill="white"/><circle cx="7" cy="-35" r="3" fill="white"/><path fill="#ffbd46" d="M15 -34L28 -29 15 -26Z"/><path stroke="#ff6041" stroke-width="6" d="M16 -24H-17L-30 -17"/></g></svg>
+<nav id=route></nav><article id=card></article><footer>From REINFORCE to GRPO · Collect all nine fish</footer></main>
+<script>
+const $=id=>document.getElementById(id),frac=(a,b)=>'<span class=frac><span>'+a+'</span><span>'+b+'</span></span>',eq=s=>'<div class=eq>'+s+'</div>',pi='π<sub>θ</sub>',grad='∇<sub>θ</sub>',score=grad+' ln '+pi+'(a | s)'
+const levels=[
+['Policy','4–7','Catch dinner on average','Pip picks a route at random. The reef pays 4 fish on half of visits and 0 otherwise. The bay always pays 1. Set the smallest reef chance that earns at least 1.75 fish per trip on average.',
+['Reef chance',0,100,5,25],75,'The reef averages 2 fish. Every 10 percentage points shifted to it adds 0.1 fish. Stop at the first setting that hits the target.','At 75%, the average is 0.75 × 2 + 0.25 × 1 = 1.75. Pip can still come home empty. A policy controls the odds of an action. The environment controls what happens next.',
+eq('J(θ) = 𝔼<sub>τ ∼ p<sub>θ</sub></sub>[R(τ)]')+'A state s is where Pip is. An action a is a route. '+pi+'(a | s) gives its probability under settings θ. A trajectory τ records the trip, and R adds its rewards. J averages over all possible trips.'],
+['REINFORCE','8–18','Teach Pip from one catch','Pip picked the reef with probability 0.5 and caught 4 fish. The score is +0.5, meaning that turning up the reef preference makes this choice more likely. Multiply reward by score to get the training signal. Which update should Pip use?',
+['−2','+2','+4'],1,'A positive reward favors the sampled action. Its score scales the size of the push.','4 × 0.5 = 2. With a learning rate of 0.1, the reef preference rises by 0.2. Starting at zero, that changes the reef chance from 50% to about 55%. A single catch can be lucky, so we average many trips.',
+eq(grad+' ln p = '+frac(grad+'p','p'))+'Multiply both sides by p. This puts the probability back into the sum so we can estimate the gradient by sampling.'+eq(grad+'J = 𝔼[R(τ) ∑<sub>t</sub> '+grad+' ln '+pi+'(a<sub>t</sub> | s<sub>t</sub>)]')+'Trip probabilities multiply, so logs add. Weather and other transition probabilities have zero derivative with respect to θ. Only policy terms remain. For two routes with reef probability given by the sigmoid of its preference, the reef score is 1 minus that probability.'],
+['Credit','19–26','Which fish count?','Pip spent one fish launching, spent another diving, then caught five. You’re training the dive, the second action. Tap every reward that belongs in its reward-to-go.',
+['Launch −1','Dive −1','Catch +5'],6,'Start with the dive itself and keep going forward. Could the dive change the launch cost?','The dive gets −1 + 5 = 4. The launch gets 3 and the catch gets 5. Plain REINFORCE would give all three actions 3.',
+eq('G<sub>t</sub> = ∑<sub>k=t</sub><sup>T−1</sup> r<sub>k</sub>')+'Why can we drop the past? At a fixed state, the average score is zero.'+eq('𝔼['+score+'] = '+grad+' ∑<sub>a</sub> '+pi+'(a | s) = 0')+'The probabilities sum to 1. Past rewards are fixed before sampling the current action, so multiplying by them still gives zero on average. They can add noise on individual trips.'],
+['Baseline','28–34','Silence the noise','Two equally likely routes pay 6 and 5. Their scores are +0.5 and −0.5. Subtract the same baseline from each payout before multiplying by its score. Make both updates identical.',
+['Baseline',0,7,.5,0],5.5,'Move the baseline halfway between the two payouts. Watch the mean as you move.','Both routes give +0.25. Even the worse route helps because a negative relative reward times a negative score is positive. Zero variance is special to this example.',
+eq('ĝ = (R − b) '+score)+'The mean stays fixed because the average score is zero. A baseline can depend on the state, but choosing it based on the sampled action can change the mean. Averaging N independent trips divides variance by N.'],
+['Actor–critic','35–39','Was the dive worth it?','The critic predicts 3 fish before the dive. Diving costs 1 fish and reveals a shoal worth an estimated 6 more. What advantage should the actor use for this move?',
+['−1','+5','+2'],2,'Add the immediate reward to the new forecast. Then subtract the old forecast.','The new total is −1 + 6 = 5, beating the old forecast by 2. The actor increases the dive’s log probability. The critic learns by fitting its forecasts to observed returns.',
+eq('A<sup>π</sup>(s,a) = Q<sup>π</sup>(s,a) − V<sup>π</sup>(s)')+'V averages future return from a state. Q fixes the first action and follows the policy afterward. Their difference measures how much better that action is than usual.'+eq('Â<sub>t</sub> = r<sub>t</sub> + V<sub>φ</sub>(s<sub>t+1</sub>) − V<sub>φ</sub>(s<sub>t</sub>)')+'Using the next forecast avoids waiting through every random event. An inaccurate next forecast can bias this estimate.'],
+['PPO','41–44','Find the braking point','Pip is reusing old dives. A good dive had a 40% chance under the old policy. PPO stops giving extra credit once the new probability is 20% higher in relative terms. Find the first point on that plateau.',
+['New chance',20,70,1,40],48,'Take 20% of 40%, then add that increase to 40%.','48% is 1.2 times 40%. A move to 60% would have ratio 1.5 and earn the same clipped credit. Other samples can still move the policy.',
+eq('ρ = '+frac('π<sub>θ</sub>(a | s)','π<sub>old</sub>(a | s)'))+eq('L = min(ρA, clip(ρ, 0.8, 1.2) A)')+'The ratio reweights an old action at the same state. For positive advantage A the objective flattens above 1.2. For negative A it flattens below 0.8. Moving in the harmful direction still costs you.'],
+['GRPO','16–18, 45','Train the radio operator','Pip sends eight answers to one navigation question. Two are right and six are wrong. With rewards 1 and 0, plain REINFORCE gives wrong answers zero weight. GRPO subtracts the group mean, then divides by the group standard deviation. What weight does a wrong answer get?',
+['About −0.58','Zero','About +1.73'],0,'The group mean is 0.25 and the standard deviation is about 0.433. Start with zero and subtract the mean.','A wrong answer gets about −0.58. A right one gets about +1.73. Plain REINFORCE here trains on correct answers like supervised fine-tuning, scaled by the fraction correct. GRPO also pushes down below-average answers.',
+eq('Â<sub>i</sub> = '+frac('r<sub>i</sub> − μ','σ'))+'Here μ is the group average and σ is the population standard deviation. GRPO uses peers in place of a learned critic and keeps PPO’s reuse and clipping. Including the answer in its own comparison group and normalizing can bias the estimate.'],
+['Difficulty','46','Break the tie','All eight answers are correct. Great score, but no differences to learn from. Change the question difficulty to maximize the chance that the next eight independent answers include both successes and failures.',
+['Chance of a correct answer',0,100,5,100],50,'Both extremes produce identical rewards. Balance the chance of success and failure.','At 50%, only 2 of 256 equally likely answer patterns are unanimous. Mixed groups provide a comparison on about 99.2% of attempts.',
+eq('P(unanimous) = p<sup>G</sup> + (1 − p)<sup>G</sup>')+'With G answers, the first term counts all right and the second all wrong. When everyone ties, σ is zero. Skip the group or assign zero advantages to avoid dividing by zero.'],
+['Reward hacking','49–52','Protect the fish supply','Pip earns a point for each photo of a fish delivered to base. Pip discovers that one fish can pose for a hundred photos. Which scoring rule best matches the goal of delivering more fish?',
+['Reward sharper photos','Count unique fish received at base','Pay for every new camera angle'],1,'Imagine Pip still has only one fish. Which rule makes a second point impossible?','Counting each verified delivery once removes the photo loophole. The same problem occurs when a model can earn points by changing a test instead of solving the task.',
+'Verifiable rewards use checks such as a correct final answer. Learned rewards estimate human preferences. Either can miss the intended goal. Even a perfect policy optimizer will pursue whatever the scoring rule rewards.']
+]
+let n,x,won=new Set()
+const spot=i=>[50+i*100,117+13*(i%2)]
+$('ice').innerHTML=levels.map((_,i)=>'<g transform="translate('+spot(i).join(' ')+')"><path fill="#a5dcec" d="M-40 0L-33 12H30L41 0Z"/><ellipse rx="41" ry="8" fill="white"/></g>').join('')
+$('menu').innerHTML=levels.map((l,i)=>'<option value="'+i+'">'+(i+1)+' · '+l[0]+'</option>').join('')
+function map(){
+$('route').innerHTML=levels.map((l,i)=>'<button title="'+l[0]+'" class="'+(i===n?'current':won.has(i)?'done':'')+'" onclick="start('+i+')">'+(won.has(i)?'🐟':i+1)+'</button>').join('')
+$('bird').style.transform='translate('+spot(n).join('px,')+'px)'
+}
+function start(i){
+n=i;$('menu').value=i;map()
+let [topic,page,title,intro,a,answer,hint,why,math]=levels[i],slider=a.length===5
+x=slider?a[4]:i===2?0:null
+$('card').innerHTML='<small>'+topic+' · Slides '+page+' · '+won.size+' of 9 fish</small><h1>'+title+'</h1><p>'+intro+'</p><div class=lab>'+(slider?'<label for=dial>'+a[0]+'</label><input type=range id=dial min='+a[1]+' max='+a[2]+' step='+a[3]+' value='+x+' oninput="pick(+this.value)">':'<div class=row>'+a.map((v,j)=>'<button class=choice onclick="pick('+j+')">'+v+'</button>').join('')+'</div>')+'<output id=read></output></div><div id=feedback aria-live=polite></div><div class=row id=actions><button onclick="help()">Hint</button><button class=go onclick="check()">Check move →</button></div><details><summary>Show me the math</summary><div>'+math+'</div></details>'
+update()
+}
+function pick(v){x=n===2?x^(1<<v):v;$('feedback').innerHTML='';update()}
+function update(){
+document.querySelectorAll('.choice').forEach((b,j)=>{let active=n===2?!!(x&(1<<j)):x===j;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)})
+let p=x/100,bar=v=>'<div class=bar><i style="width:'+v+'%"></i></div>'
+$('read').innerHTML=({0:x+'% reef · '+(100-x)+'% bay'+bar(x)+'Expected catch <b>'+(1+p).toFixed(2)+'</b> fish',2:'Selected total <b>'+(-(x&1)-((x>>1)&1)+5*(x>>2))+'</b>',3:'Baseline <b>'+x+'</b><p>Route A &nbsp; '+((6-x)/2).toFixed(2)+' &nbsp; · &nbsp; Route B &nbsp; '+((x-5)/2).toFixed(2)+'</p>Mean 0.25 · Variance '+(((5.5-x)/2)**2).toFixed(4),5:x+'% · Ratio '+(x/40).toFixed(3)+bar(Math.min(x,48)/.7)+'Clipped credit for advantage +1 &nbsp; <b>'+Math.min(x/40,1.2).toFixed(3)+'</b>',6:'✅ ✅ ❌ ❌ ❌ ❌ ❌ ❌',7:x+'% correct per answer'+bar(100*(1-p**8-(1-p)**8))+'Mixed group chance <b>'+(100*(1-p**8-(1-p)**8)).toFixed(3)+'%</b>'})[n]||''
+}
+function help(){ $('feedback').innerHTML='<div class=msg>'+levels[n][6]+'</div>'}
+function check(){
+if(x!==levels[n][5]){help();$('feedback').firstChild.prepend('Try again. ');return}
+won.add(n);map()
+$('card').querySelector('small').textContent=levels[n][0]+' · Slides '+levels[n][1]+' · '+won.size+' of 9 fish'
+document.querySelectorAll('.lab button,.lab input').forEach(b=>b.disabled=true)
+$('feedback').innerHTML='<div class="msg win"><b>🐟 '+(won.size===9?'Expedition complete!':'You got it!')+'</b> '+levels[n][7]+'</div>'
+$('actions').innerHTML='<button onclick="start(n)">Replay</button><button class=go onclick="next()">'+(won.size===9?'Review the journey':'Next floe →')+'</button>'
+}
+function next(){
+if(won.size<9){do{n=(n+1)%9}while(won.has(n));start(n);return}
+$('card').innerHTML='<small>9 of 9 fish</small><h1>Pip made it home!</h1><p>Use these questions to explain the lecture from memory. Open each one to check yourself.</p>'+levels.map(l=>'<details><summary>'+l[0]+' · '+l[2]+'</summary><p>'+l[3]+'</p>'+l[7]+'</details>').join('')+'<p><button class=go onclick="won.clear();start(0)">New expedition</button></p>'
+}
+start(0)
+</script></html>
