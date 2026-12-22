@@ -37,8 +37,38 @@ footer nav svg{width:22px;height:22px;margin:0;border-radius:0}
 <div class="grid">
 <article><svg viewBox="0 0 540 240" style="background:#dfe9fc"></svg><small>Gemini · ChromaDB</small><h3>Semantic cache for LLMs</h3><p>Can a chatbot reuse an answer when someone asks the same question in different words?</p><details><summary>How it works</summary><p>I used Gemini embeddings to compare incoming questions with prompts stored in ChromaDB. I tested accuracy across follow-up questions, where a small change in context can make an earlier answer irrelevant.</p></details></article>
 <article><svg viewBox="0 0 540 240" style="background:#ffe5cd"></svg><small>AWS · SQL · Parquet</small><h3>NYC taxi data lake</h3><p>I organized over 347 million taxi records so analysts could query peak hours and busy pickup zones across New York City.</p><details><summary>How it works</summary><p>Lambda handles incoming records. I partitioned Parquet files in S3 by year and month so Athena can skip unrelated months when running a query.</p></details></article>
-<article><svg viewBox="0 0 540 240" style="background:#bfe5ed"><path fill="#5f9ab1" d="M0 160L100 44 240 160 380 60 540 175V240H0"/><path fill="#fff" d="M0 180L270 140 540 180V240H0"/><ellipse cx="270" cy="121" rx="48" ry="65" fill="#152c43"/><ellipse cx="270" cy="141" rx="37" ry="43" fill="white"/><path fill="orange" d="M254 98h32l-16 14"/><g fill="white"><circle cx="254" cy="87" r="5"/><circle cx="286" cy="87" r="5"/></g></svg><small>Interactive lesson · JavaScript</small><h3>Floe</h3><p>Guide a penguin across the ice and change its odds of moving left or right to see how policy gradients work.</p><a href="Floe.html">Try the lesson ↗</a></article>
-<article><svg viewBox="0 0 540 240" style="background:#e1ebdb"><g transform="translate(145 56) rotate(-12 100 60)"><rect width="205" height="130" rx="14" fill="#25645c"/><rect x="65" y="14" width="205" height="130" rx="14" fill="#173455" transform="rotate(22 165 75)"/></g><circle cx="330" cy="150" r="20" fill="coral"/><circle cx="354" cy="155" r="20" fill="#ffc44a" opacity=".9"/></svg><small>Bilingual web app · Prototype</small><h3>Island Cards</h3><p>A comparison tool for people moving from Taiwan to Singapore. Switch between English and Traditional Chinese, filter cards and save favorites.</p><a href="Island-Cards.html">Explore the prototype ↗</a></article>
+<article>
+<svg viewBox="0 0 540 240" aria-hidden="true" style="background:#c5e6f2">
+<circle cx="377" cy="85" r="55" fill="#ffad57"/>
+<path fill="#75b4bc" d="M0 162Q140 101 340 177T540 135V240H0"/>
+<defs><g id="turbine" fill="#18395f">
+<path d="M-3 0H3L6 147H-6Z"/>
+<path id="blade" d="M0 0Q-11-38 0-80Q7-37 6-22Z"/>
+<use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/><circle r="7"/>
+</g></defs>
+<use href="#turbine" transform="translate(173 96)"/>
+<use href="#turbine" transform="translate(297 124) scale(.63)"/>
+<path fill="#286683" d="M0 207Q135 240 343 178T540 145V240H0"/>
+</svg>
+<small>Python · December 2024</small>
+<h3>Predicting renewable energy stock movements from crude oil prices</h3>
+<p>I built an automated pipeline to study whether changes in crude oil prices could help predict movements in renewable energy stocks.</p>
+<details><summary>How it works</summary><p>The pipeline pulls data from RapidAPI and the U.S. Energy Information Administration, then cleans and transforms it for analysis. I documented the workflow and used version control so I could reproduce results and extend the pipeline as new data arrived.</p></details>
+</article>
+<article>
+<svg viewBox="0 0 540 240" aria-hidden="true" style="background:#f8eac4">
+<circle cx="176" cy="95" r="57" fill="#f18a49"/>
+<path fill="#94b989" d="M0 96Q93 78 270 133Q410 62 540 99V240H0"/>
+<path fill="#497961" d="M0 155Q160 77 540 176V240H0"/>
+<path fill="#1c534b" d="M0 199Q259 115 540 148V240H0"/>
+<g stroke="#bfd67d" stroke-width="9" fill="none">
+<path d="M-240 250Q45 164 374 145"/><path d="M-155 250Q87 164 374 145"/><path d="M-70 250Q130 164 374 145"/><path d="M15 250Q172 164 374 145"/><path d="M100 250Q215 164 374 145"/><path d="M185 250Q257 164 374 145"/><path d="M270 250Q300 164 374 145"/><path d="M355 250Q342 164 374 145"/><path d="M440 250Q385 164 374 145"/><path d="M525 250Q427 164 374 145"/><path d="M610 250Q470 164 374 145"/><path d="M695 250Q512 164 374 145"/><path d="M780 250Q555 164 374 145"/><path d="M865 250Q597 164 374 145"/>
+</g></svg>
+<small>Python · September 2024</small>
+<h3>Crop yield prediction</h3>
+<p>I trained random forest and k-nearest neighbors regression models to predict crop yields. The pipeline achieved an R² of 0.99.</p>
+<details><summary>How it works</summary><p>I cleaned agricultural datasets, handled missing values and refined the features used for training. I automated model deployment and wrote reusable scripts for training and integration with real-time systems.</p></details>
+</article>
 </div>
 <div class="build">
 <div><small>Under construction</small><h3>Currently building</h3>
